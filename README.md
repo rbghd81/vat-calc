@@ -2,7 +2,8 @@
 
 마진랩 2호 도구 — **부가세 역산 · 간이/일반과세 세액 비교 계산기**
 
-- 라이브: https://rbghd81.github.io/vat-calc/ (돈랩: https://donlab.kr/tools/vat/)
+- 라이브(정식): https://donlab.kr/tools/vat/ · /tools/vat/ 사본과 같은 파일
+- 저장소 주소: https://rbghd81.github.io/vat-calc/ → donlab.kr 커스텀 도메인 때문에 https://donlab.kr/vat-calc/ 로 301 (그 경로는 /tools/vat/ 로 리다이렉트)
 - 단일 HTML, 외부 요청 0건, 인라인 CSS/JS. PC·모바일 반응형.
 - 기능
   1. 부가세 포함 금액 → 공급가액·부가세(10%) 역산 / 공급가액 → 합계금액 계산

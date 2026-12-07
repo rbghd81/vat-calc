@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rbghd81.github.io/vat-calc/sitemap.xml
+Sitemap: https://donlab.kr/sitemap.xml
