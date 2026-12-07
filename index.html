@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부가세 계산기 — 부가세 역산 · 간이/일반과세 세액 비교 (무료)</title>
+<meta name="description" content="부가세 포함 금액에서 공급가액과 세액(10%)을 바로 역산하고, 연 매출·매입액과 업종별 부가가치율로 일반과세자와 간이과세자의 납부세액·실효세율·차액을 비교합니다. 납부의무 면제(4,800만 원)와 간이과세 기준(1억 400만 원) 안내 포함.">
+<meta name="keywords" content="부가세 계산기, 부가세 역산, 공급가액 계산, 간이과세자 계산, 일반과세자 간이과세자 비교, 부가가치율, 부가세 신고, 세금계산서 계산">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://rbghd81.github.io/vat-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="부가세 계산기 — 역산과 간이/일반 세액 비교를 한 화면에서">
+<meta property="og:description" content="부가세 포함 금액이면 공급가액·세액이 바로 나오고, 매출·매입액을 넣으면 간이과세와 일반과세 중 무엇이 유리한지 금액으로 보여 줍니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://rbghd81.github.io/vat-calc/">
+<meta property="og:site_name" content="마진랩">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f766e'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial,sans-serif' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "부가세 역산·간이/일반과세 비교 계산기",
+      "url": "https://rbghd81.github.io/vat-calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "부가세 포함 금액을 공급가액과 세액으로 역산하고, 매출·매입액과 업종별 부가가치율로 일반과세자와 간이과세자의 부가세 납부세액을 비교하는 무료 계산기입니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "부가세 포함 금액에서 공급가액은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "합계금액을 1.1로 나눈 값이 공급가액입니다. 부가세율이 10%일 때 부가세는 합계금액의 1/11이고, 공급가액은 합계금액에서 그 세액을 뺀 값입니다. 예를 들어 1,100,000원이면 공급가액 1,000,000원, 부가세 100,000원입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자 부가세는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "납부세액은 공급대가(부가세 포함 매출)에 업종별 부가가치율을 곱하고 다시 10%를 곱해 구합니다. 여기서 세금계산서 등으로 받은 매입액의 0.5%를 공제합니다. 부가가치율이 15%인 소매·음식점업은 실효세율이 1.5%입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자와 일반과세자 중 무엇이 유리한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "매입세액 공제를 얼마나 받느냐에 따라 달라집니다. 매입이 적고 소비자 상대 매출이 많은 소매·음식점업은 간이과세가 유리한 경우가 많고, 매입이 크거나 세금계산서 발급이 필요한 거래처가 많으면 일반과세가 유리합니다. 이 계산기에 매출액과 매입액을 넣으면 두 납부세액과 차액이 숫자로 나옵니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "연 매출 4,800만 원 미만이면 부가세를 안 내도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "간이과세자 중 연 매출(공급대가) 4,800만 원 미만은 납부의무가 면제됩니다. 다만 신고는 해야 하고, 세금계산서 발급 의무도 없습니다. 일반과세자는 매출이 적어도 납부 대상이므로 이 면제는 간이과세자에게만 적용됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세 기준 금액은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "직전 연도 공급대가 1억 400만 원 미만인 개인사업자가 간이과세자입니다. 부동산임대업과 과세유흥장소는 4,800만 원 미만이 기준입니다. 기준을 넘으면 다음 해 7월 1일부터 일반과세자로 바뀝니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "업종별 부가가치율은 어떻게 정해지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "부가가치세법 시행령 제111조 제2항에 따라 소매업·재생용 재료수집 및 판매업·음식점업 15%, 제조업·농림어업·소화물 전문 운송업 20%, 숙박업 25%, 건설업·운수 및 창고업·정보통신업 30%, 금융·보험 및 전문·과학·기술·사업시설관리·부동산 관련 서비스업 40%, 그 밖의 서비스업 30%입니다. 실제 업종 분류는 사업자등록의 업종코드로 정해집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "부가세 신고는 1년에 몇 번 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "일반과세자는 1년에 두 번(1월·7월) 신고하고, 간이과세자는 1년에 한 번(다음 해 1월) 신고합니다. 이 계산기의 납부세액은 한 해 기준이므로 신고 횟수와 무관하게 그대로 비교하면 됩니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#0b1727; --ink-2:#33415c; --muted:#66748a; --faint:#8a94a6;
+    --line:#e4e9f0; --line-2:#eef2f7; --bg:#f5f7fa; --card:#ffffff;
+    --brand:#0f766e; --brand-ink:#0b5b55; --brand-soft:#e8f5f1; --brand-line:#b9e3da;
+    --amber:#b54708; --amber-soft:#fff6e8;
+    --warn:#b42318; --warn-soft:#fef3f2;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 18px 42px -30px rgba(16,24,40,.4);
+    --font: "Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--font); font-size:16px; line-height:1.6;
+    letter-spacing:-0.012em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto 0; height:420px; z-index:-1;
+    background:radial-gradient(80% 100% at 12% 0%, #e9f6f2 0%, rgba(233,246,242,0) 62%),
+               radial-gradient(70% 90% at 92% 4%, #eef3fb 0%, rgba(238,243,251,0) 60%);
+  }
+  h1,h2,h3,p,ul,ol{margin:0}
+  a{color:inherit}
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:8px}
+
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+
+  /* ---------- header ---------- */
+  .site-header{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.86); backdrop-filter:saturate(140%) blur(12px); border-bottom:1px solid var(--line)}
+  .hrow{display:flex; align-items:center; gap:14px; height:60px}
+  .brand{display:inline-flex; align-items:center; gap:9px; text-decoration:none; font-weight:800; letter-spacing:-0.03em; font-size:16.5px}
+  .brand-mark{width:30px; height:30px; border-radius:9px; display:grid; place-items:center; color:#fff; font-size:14px; font-weight:800;
+    background:linear-gradient(135deg,#0f766e 0%, #17a08c 100%); box-shadow:0 4px 10px -4px rgba(15,118,110,.6)}
+  .brand small{font-weight:600; color:var(--faint); font-size:12px; letter-spacing:0}
+  .nav{margin-left:auto; display:flex; align-items:center; gap:2px}
+  .nav a{text-decoration:none; color:var(--ink-2); font-size:14px; font-weight:600; padding:8px 11px; border-radius:9px}
+  .nav a:hover{background:#f1f4f8; color:var(--ink)}
+  .hcta{margin-left:8px; text-decoration:none; background:var(--ink); color:#fff; font-size:13.5px; font-weight:700; padding:9px 14px; border-radius:10px}
+  .hcta:hover{background:#1a2b45}
+  @media (max-width:860px){ .nav{display:none} .hcta{margin-left:auto} }
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:40px; padding-bottom:4px}
+  .eyebrow{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--brand-ink); background:var(--brand-soft); border:1px solid var(--brand-line); padding:6px 11px; border-radius:999px}
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--brand); box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+  h1{font-size:clamp(28px,4.1vw,44px); line-height:1.16; font-weight:800; letter-spacing:-0.038em; margin:16px 0 12px}
+  h1 em{font-style:normal; color:var(--brand); }
+  .lede{color:var(--muted); font-size:clamp(15px,1.4vw,17px); max-width:660px}
+  .hero-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px}
+  .hchip{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:650; color:var(--ink-2); background:#fff; border:1px solid var(--line); padding:7px 12px; border-radius:999px}
+  .hchip svg{width:13px; height:13px; color:var(--brand)}
+
+  /* ---------- ads ---------- */
+  .ad{margin:26px auto 0; max-width:1120px; padding:0 20px}
+  .ad-box{position:relative; border:1px dashed #cfd8e3; background:#fbfcfd; border-radius:14px; min-height:98px; display:grid; place-items:center; gap:2px; padding:16px; text-align:center}
+  .ad-box p{font-size:11.5px; font-weight:700; color:#93a0b1; letter-spacing:.04em}
+  .ad-box small{font-size:11px; color:#aab4c2}
+  .ad-tag{position:absolute; top:8px; left:10px; font-size:9.5px; font-weight:800; letter-spacing:.08em; color:#8d99a9; border:1px solid #dde3ea; background:#fff; padding:2px 6px; border-radius:5px}
+
+  /* ---------- layout ---------- */
+  .layout{display:grid; grid-template-columns:minmax(0,1fr) 404px; gap:22px; align-items:start; margin-top:24px}
+  @media (max-width:1023px){ .layout{grid-template-columns:minmax(0,1fr)} }
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  .card-pad{padding:22px}
+  @media (max-width:520px){ .card-pad{padding:18px} }
+
+  /* ---------- form ---------- */
+  .fs + .fs{margin-top:22px; padding-top:22px; border-top:1px dashed var(--line)}
+  .fs-head{display:flex; align-items:center; gap:9px; margin-bottom:14px}
+  .step{width:22px; height:22px; flex:none; border-radius:7px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand-ink); font-size:11.5px; font-weight:800}
+  .fs-head h3{font-size:14px; font-weight:800; letter-spacing:-0.01em}
+  .fs-head span.hint{margin-left:auto; font-size:11.5px; color:var(--faint); font-weight:600}
+
+  .seg{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; background:#f1f4f8; border:1px solid var(--line); padding:4px; border-radius:12px}
+  .seg-btn{appearance:none; border:0; background:transparent; padding:9px 6px; border-radius:9px; font-size:13.5px; font-weight:700; color:var(--muted); cursor:pointer; transition:background .15s, color .15s, box-shadow .15s; white-space:nowrap}
+  .seg-btn:hover{color:var(--ink)}
+  .seg-btn.is-active{background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(16,24,40,.1), 0 0 0 1px rgba(16,24,40,.03)}
+
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:11px}
+  .chip{appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink-2); font-size:11.5px; font-weight:700; padding:6px 9px; border-radius:999px; cursor:pointer; transition:.15s; white-space:nowrap}
+  .chip:hover{border-color:#c9d3e0; color:var(--ink)}
+  .chip.is-active{background:var(--brand-soft); border-color:var(--brand-line); color:var(--brand-ink)}
+  .chips-note{font-size:12.5px; color:var(--faint); margin-top:11px}
+
+  .frow{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .frow + .frow{margin-top:12px}
+  .field{display:block}
+  .field .lab{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12.5px; font-weight:700; color:var(--ink-2); margin-bottom:6px}
+  .inp{position:relative}
+  .inp input{width:100%; height:46px; border:1px solid var(--line); border-radius:11px; padding:0 40px 0 13px; font:inherit; font-size:16px; font-weight:650; color:var(--ink); background:#fff; font-variant-numeric:tabular-nums; transition:border-color .15s, box-shadow .15s}
+  .inp input:hover{border-color:#d3dbe6}
+  .inp input:focus{outline:none; border-color:#8fd3c8; box-shadow:0 0 0 4px rgba(15,118,110,.12)}
+  .inp input.plain{padding-right:13px}
+  .inp .unit{position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:12.5px; font-weight:700; color:var(--faint); pointer-events:none}
+  .field .sub{display:block; font-size:11.5px; color:var(--faint); margin-top:5px; font-weight:500}
+
+  .switch{display:inline-flex; align-items:center; gap:7px; font-size:11.5px; font-weight:700; color:var(--muted); cursor:pointer; user-select:none; white-space:nowrap}
+  .switch input{appearance:none; -webkit-appearance:none; width:36px; height:21px; border-radius:999px; background:#d7dde6; position:relative; cursor:pointer; flex:none; transition:background .18s; margin:0}
+  .switch input::after{content:""; position:absolute; top:3px; left:3px; width:15px; height:15px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.18); transition:transform .18s}
+  .switch input:checked{background:var(--brand)}
+  .switch input:checked::after{transform:translateX(15px)}
+
+  .select{position:relative}
+  .select select{width:100%; height:46px; appearance:none; -webkit-appearance:none; border:1px solid var(--line); border-radius:11px; background:#fff; padding:0 36px 0 13px; font:inherit; font-size:15px; font-weight:650; color:var(--ink); cursor:pointer}
+  .select select:focus{outline:none; border-color:#8fd3c8; box-shadow:0 0 0 4px rgba(15,118,110,.12)}
+  .select svg{position:absolute; right:12px; top:50%; transform:translateY(-50%); width:14px; height:14px; color:var(--faint); pointer-events:none}
+  .tax-note{font-size:11.5px; color:var(--faint); margin-top:6px; line-height:1.5}
+
+  .checkline{display:flex; align-items:center; gap:8px; margin-top:10px; font-size:12px; font-weight:600; color:var(--muted); cursor:pointer}
+  .checkline input{appearance:none; -webkit-appearance:none; width:17px; height:17px; border:1px solid #cdd5df; border-radius:5px; background:#fff; position:relative; cursor:pointer; flex:none; margin:0}
+  .checkline input:checked{background:var(--brand); border-color:var(--brand)}
+  .checkline input:checked::after{content:""; position:absolute; left:4px; top:1px; width:6px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(42deg)}
+
+  @media (max-width:560px){ .frow.tax{grid-template-columns:1fr} }
+
+  .form-foot{display:flex; align-items:center; gap:10px; margin-top:20px; padding-top:18px; border-top:1px dashed var(--line); flex-wrap:wrap}
+  .btn-reset{appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink-2); font-size:13px; font-weight:700; padding:10px 14px; border-radius:10px; cursor:pointer}
+  .btn-reset:hover{background:#f7f9fb}
+  .form-foot .tiny{margin-left:auto; font-size:11.5px; color:var(--faint)}
+
+  /* ---------- results ---------- */
+  .results{position:sticky; top:76px}
+  @media (max-width:1023px){ .results{position:static} }
+  .res-head{display:flex; align-items:center; gap:8px; margin-bottom:14px}
+  .res-head h2{font-size:14px; font-weight:800}
+  .live{margin-left:auto; display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:var(--brand-ink); background:var(--brand-soft); padding:4px 9px; border-radius:999px}
+
+  .profit-block{border:1px solid #d9ece7; border-radius:14px; padding:16px 16px 14px; background:linear-gradient(180deg,#f6fbf9 0%, #ffffff 100%)}
+  .profit-block .lbl{font-size:12px; font-weight:700; color:var(--muted)}
+  .profit-line{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-top:2px}
+  #r-profit{font-size:clamp(30px,6.4vw,38px); font-weight:800; letter-spacing:-0.04em; line-height:1.1; font-variant-numeric:tabular-nums}
+  .pill{display:inline-flex; align-items:center; font-size:12.5px; font-weight:800; padding:4px 9px; border-radius:999px; background:var(--brand-soft); color:var(--brand-ink); white-space:nowrap}
+  .pill.mid{background:var(--amber-soft); color:var(--amber)}
+  .pill.bad{background:var(--warn-soft); color:var(--warn)}
+  .loss-note{display:none; margin-top:10px; font-size:12.5px; font-weight:650; color:var(--warn); background:var(--warn-soft); border-radius:9px; padding:8px 10px}
+  .is-loss .profit-block{background:linear-gradient(180deg,#fff7f6 0%, #fff 100%); border-color:#f6d7d3}
+  .is-loss #r-profit{color:var(--warn)}
+  .is-loss .loss-note{display:block}
+
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:12px}
+  .stat{background:#f8fafc; border:1px solid var(--line-2); border-radius:12px; padding:11px 12px}
+  .stat .k{font-size:11.5px; font-weight:700; color:var(--muted)}
+  .stat .v{font-size:17px; font-weight:800; letter-spacing:-0.02em; margin-top:2px; font-variant-numeric:tabular-nums}
+  .stat .s{font-size:10.5px; color:var(--faint); font-weight:600; margin-top:1px}
+
+  .adlimit{display:flex; gap:8px; align-items:flex-start; margin-top:12px; padding:11px 12px; border-radius:12px; background:#f7f9fc; border:1px solid var(--line-2); font-size:12.5px; color:var(--ink-2); line-height:1.5}
+  .adlimit b{color:var(--ink); font-variant-numeric:tabular-nums}
+  .adlimit svg{width:15px; height:15px; flex:none; margin-top:2px; color:var(--brand)}
+
+  .target{margin-top:14px; padding-top:14px; border-top:1px dashed var(--line)}
+  .target-row{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:var(--ink-2); flex-wrap:wrap}
+  .target input{width:58px; height:34px; text-align:center; border:1px solid var(--line); border-radius:9px; font:inherit; font-size:14px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums}
+  .target input:focus{outline:none; border-color:#8fd3c8; box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+  .rec{margin-top:9px; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+  .rec strong{font-size:22px; font-weight:800; letter-spacing:-0.03em; font-variant-numeric:tabular-nums; color:var(--brand-ink)}
+  .rec small{font-size:11.5px; color:var(--faint); font-weight:600}
+
+  .bar{margin-top:16px; height:14px; display:flex; border-radius:7px; overflow:hidden; background:#eef1f5}
+  .bar span{height:100%; display:block; transition:width .2s ease}
+  .legend{display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; margin-top:10px}
+  .lg{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--ink-2); font-weight:600; min-width:0}
+  .lg i{width:8px; height:8px; border-radius:3px; flex:none}
+  .lg b{margin-left:auto; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap}
+
+  .res-actions{margin-top:16px; display:grid; gap:8px}
+  .btn-copy{appearance:none; width:100%; display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:12px; background:var(--ink); color:#fff; font-size:14px; font-weight:750; padding:13px 14px; cursor:pointer; transition:transform .12s, background .15s}
+  .btn-copy:hover{background:#1a2b45}
+  .btn-copy:active{transform:translateY(1px)}
+  .btn-copy svg{width:16px; height:16px}
+  .preview{margin-top:2px; border:1px solid var(--line); border-radius:11px; background:#fff; overflow:hidden}
+  .preview summary{cursor:pointer; list-style:none; padding:10px 12px; font-size:12px; font-weight:700; color:var(--muted); display:flex; gap:6px; align-items:center}
+  .preview summary::-webkit-details-marker{display:none}
+  .preview summary::after{content:"▾"; margin-left:auto; font-size:11px; color:var(--faint)}
+  .preview[open] summary::after{content:"▴"}
+  .preview pre{margin:0; padding:0 12px 12px; font-family:var(--font); font-size:11.5px; line-height:1.65; color:var(--ink-2); white-space:pre-wrap; word-break:break-all}
+
+  /* ---------- sections ---------- */
+  .section{margin-top:44px}
+  .sec-head{display:flex; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:16px}
+  .sec-head h2{font-size:clamp(21px,2.4vw,27px); font-weight:800; letter-spacing:-0.035em; line-height:1.25}
+  .sec-head p{font-size:13.5px; color:var(--muted)}
+
+  .guide{display:grid; grid-template-columns:1.12fr .88fr; gap:18px; align-items:start}
+  @media (max-width:900px){ .guide{grid-template-columns:1fr} }
+  .tblwrap{overflow-x:auto; border-radius:14px; border:1px solid var(--line); background:#fff}
+  table.tbl{width:100%; border-collapse:collapse; font-size:13px}
+  .tbl thead th{background:#fafbfc; color:var(--muted); font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap}
+  .tbl td{padding:9px 12px; border-bottom:1px solid var(--line-2); color:var(--ink-2)}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl td:last-child{text-align:right; font-weight:750; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .tbl td.m{white-space:nowrap; vertical-align:top; padding-top:10px}
+  .tbl td.m span{font-weight:750; color:var(--ink)}
+  .tbl thead th:last-child{text-align:right}
+  .src-note{font-size:11.5px; color:var(--faint); margin-top:9px; line-height:1.6}
+
+  .formulas{display:grid; gap:10px}
+  .formula{background:#fff; border:1px solid var(--line); border-radius:13px; padding:13px 15px}
+  .formula b{display:block; font-size:11.5px; font-weight:800; color:var(--brand-ink); letter-spacing:.02em}
+  .formula code{display:block; margin-top:3px; font-family:var(--font); font-size:13px; font-weight:650; color:var(--ink-2); line-height:1.5; word-break:normal; overflow-wrap:anywhere}
+
+  /* ---------- pro ---------- */
+  .pro{position:relative; overflow:hidden; border-radius:22px; padding:28px; color:#e9f0f8;
+    background:radial-gradient(120% 130% at 0% 0%, #123c38 0%, #0b1727 52%, #0a1423 100%);
+    display:grid; grid-template-columns:1.04fr .96fr; gap:26px; box-shadow:0 26px 60px -34px rgba(11,23,39,.75)}
+  @media (max-width:900px){ .pro{grid-template-columns:1fr; padding:24px; gap:20px} }
+  .pro .tag{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800; letter-spacing:.09em; color:#5ee0c4; border:1px solid rgba(94,224,196,.32); background:rgba(94,224,196,.1); padding:5px 9px; border-radius:999px}
+  .pro h2{font-size:clamp(22px,2.6vw,30px); font-weight:800; letter-spacing:-0.035em; margin:13px 0 10px; line-height:1.25; color:#fff}
+  .pro p.body{font-size:13.5px; color:#a9bcd2; line-height:1.65}
+  .price{display:flex; align-items:baseline; gap:8px; margin:16px 0 14px}
+  .price strong{font-size:30px; font-weight:800; letter-spacing:-0.03em; color:#fff}
+  .price span{font-size:12px; color:#8ea3bd}
+  .pro-cta{display:flex; flex-wrap:wrap; gap:9px}
+  .btn-pro{display:inline-flex; align-items:center; justify-content:center; gap:7px; text-decoration:none; background:#22c3a6; color:#04231f; font-size:13.5px; font-weight:800; padding:12px 17px; border-radius:11px; border:0; cursor:pointer}
+  .btn-pro:hover{background:#3ad3b7}
+  .btn-ghost{display:inline-flex; align-items:center; justify-content:center; text-decoration:none; background:rgba(255,255,255,.07); color:#e9f0f8; font-size:13px; font-weight:700; padding:12px 15px; border-radius:11px; border:1px solid rgba(255,255,255,.18); cursor:pointer}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .pro-note{font-size:11px; color:#7e93ac; margin-top:12px; line-height:1.55}
+  .pro-table{width:100%; border-collapse:collapse; font-size:12.5px; align-self:start}
+  .pro-table th{text-align:left; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:#8ea3bd; font-weight:800; padding:0 8px 9px; border-bottom:1px solid rgba(255,255,255,.13)}
+  .pro-table th.c, .pro-table td.c{text-align:center}
+  .pro-table td{padding:10px 8px; border-bottom:1px solid rgba(255,255,255,.07); color:#c9d7e6}
+  .pro-table td:first-child{color:#9db1c8}
+  .pro-table tr:last-child td{border-bottom:0}
+  .pro-table .yes{color:#4fd6b9; font-weight:800}
+  .pro-table .no{color:#61748c}
+
+  /* ---------- faq ---------- */
+  .faq{display:grid; gap:9px}
+  .faq details{background:#fff; border:1px solid var(--line); border-radius:13px; padding:0 16px}
+  .faq details[open]{border-color:var(--brand-line); box-shadow:0 10px 30px -24px rgba(15,118,110,.5)}
+  .faq summary{cursor:pointer; list-style:none; display:flex; align-items:center; gap:10px; padding:15px 0; font-size:14.5px; font-weight:700; color:var(--ink)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+"; margin-left:auto; font-size:17px; font-weight:600; color:var(--faint); line-height:1}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{padding:0 0 15px; font-size:13.5px; color:var(--ink-2); line-height:1.7; max-width:78ch}
+  .faq .a b{color:var(--ink)}
+
+  /* ---------- footer ---------- */
+  .site-footer{margin-top:52px; border-top:1px solid var(--line); background:#fff}
+  .frow2{display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap; padding-top:26px; padding-bottom:30px}
+  .frow2 .brand{font-size:15px}
+  .fnote{font-size:11.5px; color:var(--faint); line-height:1.7; max-width:620px}
+  .flinks{margin-left:auto; display:flex; gap:14px; font-size:12px; color:var(--muted); font-weight:600}
+  .flinks a{text-decoration:none}
+  .flinks a:hover{color:var(--ink)}
+  @media (max-width:640px){ .flinks{margin-left:0} }
+
+  /* ---------- toast ---------- */
+  .toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%, 16px); z-index:80; background:#0b1727; color:#fff; font-size:13px; font-weight:700; padding:12px 18px; border-radius:12px; box-shadow:0 18px 40px -18px rgba(11,23,39,.7); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s}
+  .toast.show{opacity:1; transform:translate(-50%, 0)}
+
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important; animation:none !important} }
+  /* ================= 2호 도구 추가분 ================= */
+  .tabs{display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#eef2f7; border:1px solid var(--line); padding:5px; border-radius:14px}
+  .tab{appearance:none; border:0; background:transparent; cursor:pointer; text-align:left; padding:11px 12px; border-radius:10px; color:var(--muted); transition:background .15s, color .15s, box-shadow .15s}
+  .tab b{display:block; font-size:13.5px; font-weight:800; letter-spacing:-0.01em; color:inherit}
+  .tab small{display:block; font-size:11px; font-weight:600; color:var(--faint); margin-top:1px}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(16,24,40,.1), 0 0 0 1px rgba(16,24,40,.03)}
+  .tab[aria-selected="true"] small{color:var(--brand-ink)}
+  @media (max-width:520px){ .tab small{display:none} .tab{padding:11px 8px} .tab b{font-size:12.5px} }
+
+  .tpanel + .tpanel{margin-top:0}
+  .tpanel[hidden]{display:none}
+
+  .notice{display:flex; gap:9px; align-items:flex-start; margin-top:11px; padding:11px 12px; border-radius:12px; font-size:12.5px; line-height:1.55; border:1px solid var(--line-2); background:#f7f9fc; color:var(--ink-2)}
+  .notice svg{width:15px; height:15px; flex:none; margin-top:2px}
+  .notice b{font-variant-numeric:tabular-nums; color:var(--ink)}
+  .notice.info{background:#f5f8fd; border-color:#e2e9f4}
+  .notice.info svg{color:#3b6fd4}
+  .notice.good{background:#f2fbf8; border-color:#cdeee4}
+  .notice.good svg{color:var(--brand)}
+  .notice.warn{background:var(--warn-soft); border-color:#f6d7d3; color:#7a1d15}
+  .notice.warn svg{color:var(--warn)}
+  .notice.amber{background:var(--amber-soft); border-color:#f7e2c4; color:#7a3c07}
+  .notice.amber svg{color:var(--amber)}
+
+  .cmp{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:12px}
+  @media (max-width:420px){ .cmp{grid-template-columns:1fr} }
+  .cmp-card{border:1px solid var(--line); border-radius:13px; padding:12px 13px; background:#fff}
+  .cmp-card.pick{border-color:var(--brand-line); background:linear-gradient(180deg,#f6fbf9 0%, #fff 100%); box-shadow:0 10px 24px -22px rgba(15,118,110,.7)}
+  .cmp-card .ch{display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; color:var(--muted); letter-spacing:-0.01em}
+  .cmp-card.pick .ch{color:var(--brand-ink)}
+  .cmp-card .cv{font-size:20px; font-weight:800; letter-spacing:-0.025em; margin-top:3px; font-variant-numeric:tabular-nums}
+  .cmp-card .cs{font-size:10.5px; color:var(--faint); font-weight:600; margin-top:2px; line-height:1.45}
+  .flag{margin-left:auto; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px; background:var(--brand-soft); color:var(--brand-ink); white-space:nowrap}
+  .flag.gray{background:#f1f4f8; color:var(--faint)}
+
+  .bar2{margin-top:14px}
+  .bar2 .row{display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700; color:var(--muted)}
+  .bar2 .row + .row{margin-top:7px}
+  .bar2 .row .nm{width:62px; flex:none; font-weight:800; color:var(--ink-2)}
+  .bar2 .track{flex:1; height:10px; border-radius:6px; background:#eef1f5; overflow:hidden}
+  .bar2 .fill{display:block; height:100%; border-radius:6px; transition:width .2s ease}
+  .bar2 .amt{width:88px; text-align:right; font-variant-numeric:tabular-nums; color:var(--ink); font-weight:800; flex:none}
+
+  .kv{margin-top:12px; border-top:1px dashed var(--line); padding-top:11px}
+  .kv .r{display:flex; align-items:baseline; gap:8px; font-size:12px; color:var(--muted); font-weight:600; padding:3px 0}
+  .kv .r span:last-child{margin-left:auto; color:var(--ink); font-weight:800; font-variant-numeric:tabular-nums}
+
+  .toolgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px}
+  .toolcard{display:flex; flex-direction:column; gap:6px; border:1px solid var(--line); border-radius:15px; background:#fff; padding:17px 18px; text-decoration:none; transition:.15s}
+  .toolcard:hover{border-color:#c9d3e0; transform:translateY(-1px); box-shadow:0 12px 26px -22px rgba(11,23,39,.6)}
+  .toolcard .tag{font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--brand-ink); text-transform:uppercase}
+  .toolcard h3{font-size:15.5px; font-weight:800; letter-spacing:-0.02em}
+  .toolcard p{font-size:12.5px; color:var(--muted); line-height:1.55}
+  .toolcard .go{margin-top:4px; font-size:12px; font-weight:800; color:var(--brand-ink)}
+  .toolcard.soon{opacity:.72}
+  .toolcard.soon .go{color:var(--faint)}
+  .tbl.leftlast td:last-child{text-align:left; font-weight:600; color:var(--ink-2)}
+  .tbl.leftlast thead th:last-child{text-align:left}
+  .tbl.leftlast td:nth-child(2){font-weight:750; color:var(--ink); white-space:nowrap}
+
+  .badge-soft{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; color:var(--faint); background:#f1f4f8; border-radius:999px; padding:2px 7px; margin-left:6px; vertical-align:middle}
+</style>
+</head>
+<body>
+<noscript><div style="background:#fef3f2;color:#b42318;padding:12px 20px;font-size:14px;font-weight:700;text-align:center">이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜 주세요.</div></noscript>
+<a class="sr-only" href="#calc">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap hrow">
+    <a class="brand" href="#top" aria-label="마진랩 부가세 계산기">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      마진랩 <small>부가세 계산</small>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#calc">부가세 역산</a>
+      <a href="#calc" data-goto="compare">간이·일반 비교</a>
+      <a href="#rates">부가가치율</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <a class="hcta" href="https://donlab.kr/tools/">마진 계산기</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>무료 · 회원가입 없이 바로 계산</span>
+    <h1>부가세 계산기<br><em>역산 · 간이/일반 비교</em></h1>
+    <p class="lede">부가세 포함 금액만 넣으면 <b>공급가액과 세액</b>이 바로 나옵니다. 매출·매입액을 넣으면 <b>간이과세자와 일반과세자</b> 중 어느 쪽 세금이 적은지 금액으로 비교해 드려요.</p>
+    <div class="hero-chips">
+      <span class="hchip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>부가세 포함 금액 3초 역산</span>
+      <span class="hchip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>업종별 부가가치율 반영</span>
+      <span class="hchip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>계산 결과 복사</span>
+    </div>
+  </section>
+
+  <!-- 광고 슬롯 A : 히어로 하단 -->
+  <aside class="ad" aria-label="광고">
+    <div class="ad-box">
+      <span class="ad-tag">AD</span>
+      <p>광고 영역 · 반응형 디스플레이</p>
+      <small>PC 728×90 / 모바일 320×100 · AdSense 자동 광고 단위</small>
+      <!--
+        AdSense 연결 방법
+        1) <head>에 스크립트 추가 (게시자 ID 교체)
+           <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+        2) 이 박스 안에 광고 단위 삽입
+           <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+  </aside>
+
+  <div class="wrap layout" id="calc">
+    <!-- ================= 입력 ================= -->
+    <form class="card" id="calc-form" autocomplete="off" novalidate>
+      <div class="card-pad">
+        <div class="tabs" role="tablist" aria-label="계산 방식 선택">
+          <button type="button" class="tab" id="tab-inverse" role="tab" aria-selected="true" aria-controls="panel-inverse" tabindex="0" data-tab="inverse">
+            <b>부가세 역산</b>
+            <small>합계 ↔ 공급가액·세액</small>
+          </button>
+          <button type="button" class="tab" id="tab-compare" role="tab" aria-selected="false" aria-controls="panel-compare" tabindex="-1" data-tab="compare">
+            <b>간이 vs 일반 비교</b>
+            <small>한 해 납부세액 비교</small>
+          </button>
+        </div>
+
+        <!-- ---------- 패널 1 : 부가세 역산 ---------- -->
+        <div class="tpanel" id="panel-inverse" role="tabpanel" aria-labelledby="tab-inverse">
+          <div class="fs" style="margin-top:20px">
+            <div class="fs-head">
+              <span class="step">1</span>
+              <h3>어느 방향으로 계산할까요</h3>
+            </div>
+            <div class="seg" role="group" aria-label="계산 방향">
+              <button type="button" class="seg-btn is-active" data-mode="inclusive" aria-pressed="true">포함 금액 → 역산</button>
+              <button type="button" class="seg-btn" data-mode="exclusive" aria-pressed="false">공급가액 → 합계</button>
+            </div>
+          </div>
+
+          <div class="fs">
+            <div class="fs-head">
+              <span class="step">2</span>
+              <h3>금액과 세율</h3>
+              <span class="hint">부가세율 10%</span>
+            </div>
+            <div class="frow">
+              <label class="field">
+                <span class="lab"><span id="amt-label">부가세 포함 금액</span></span>
+                <span class="inp"><input id="amount" class="money" type="text" inputmode="numeric" value="1,100,000" aria-describedby="amt-help"><span class="unit">원</span></span>
+                <span class="sub" id="amt-help">결제받은 금액(부가세 포함)을 넣으세요</span>
+              </label>
+              <label class="field">
+                <span class="lab">부가세율</span>
+                <span class="inp"><input id="rate" type="text" inputmode="decimal" value="10" aria-describedby="rate-help"><span class="unit">%</span></span>
+                <span class="sub" id="rate-help">일반 10% · 면세는 0%</span>
+              </label>
+            </div>
+            <div class="chips" id="amt-chips" role="group" aria-label="금액 빠른 선택">
+              <button type="button" class="chip" data-amt="11000">11,000원</button>
+              <button type="button" class="chip" data-amt="110000">110,000원</button>
+              <button type="button" class="chip" data-amt="1100000">1,100,000원</button>
+              <button type="button" class="chip" data-amt="3300000">3,300,000원</button>
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn-reset" type="button" data-reset="inverse">초기화</button>
+            <span class="tiny">입력값은 전송되지 않아요</span>
+          </div>
+        </div>
+
+        <!-- ---------- 패널 2 : 간이 vs 일반 ---------- -->
+        <div class="tpanel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+          <div class="fs" style="margin-top:20px">
+            <div class="fs-head">
+              <span class="step">1</span>
+              <h3>한 해 매출과 매입</h3>
+              <span class="hint">공급대가 · 부가세 포함</span>
+            </div>
+            <div class="frow">
+              <label class="field">
+                <span class="lab">연 매출 (공급대가)</span>
+                <span class="inp"><input id="revenue" class="money" type="text" inputmode="numeric" value="60,000,000"><span class="unit">원</span></span>
+              </label>
+              <label class="field">
+                <span class="lab">매입액 (세금계산서 수취)</span>
+                <span class="inp"><input id="buy" class="money" type="text" inputmode="numeric" value="20,000,000"><span class="unit">원</span></span>
+              </label>
+            </div>
+            <p class="tax-note">둘 다 부가세 포함 금액으로 넣으세요. 매입액은 세금계산서·신용카드매출전표 등 증빙을 받은 금액입니다. 없으면 0으로 두세요.</p>
+            <div class="chips" id="rev-chips" role="group" aria-label="매출 빠른 선택">
+              <button type="button" class="chip" data-rev="30000000">매출 3,000만</button>
+              <button type="button" class="chip" data-rev="60000000">6,000만</button>
+              <button type="button" class="chip" data-rev="104000000">1억 400만</button>
+            </div>
+          </div>
+
+          <div class="fs">
+            <div class="fs-head">
+              <span class="step">2</span>
+              <h3>업종 (부가가치율)</h3>
+            </div>
+            <label class="field">
+              <span class="lab">업종 선택</span>
+              <span class="select">
+                <select id="industry">
+                  <option value="15" selected>소매업 · 음식점업 · 재생용 재료 판매 (15%)</option>
+                  <option value="20">제조업 · 농림어업 · 소화물 전문 운송 (20%)</option>
+                  <option value="25">숙박업 (25%)</option>
+                  <option value="30">건설업 · 운수창고업 · 정보통신업 (30%)</option>
+                  <option value="30b">그 밖의 서비스업 (30%)</option>
+                  <option value="40">금융보험 · 전문과학기술 · 시설관리임대 · 부동산 (40%)</option>
+                </select>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="sub">사업자등록증의 업종코드 기준입니다. 두 업종 이상이면 큰 비중의 업종으로 계산해 보세요.</span>
+            </label>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn-reset" type="button" data-reset="compare">초기화</button>
+            <span class="tiny">입력값은 전송되지 않아요</span>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- ================= 결과 ================= -->
+    <section class="card results" id="results-card" aria-label="계산 결과">
+      <div class="card-pad">
+        <div class="res-head">
+          <h2>계산 결과</h2>
+          <span class="live"><span class="dot" aria-hidden="true"></span>실시간 계산</span>
+        </div>
+
+        <!-- 결과 1 : 역산 -->
+        <div id="res-inverse">
+          <div class="profit-block">
+            <span class="lbl">공급가액</span>
+            <div class="profit-line">
+              <strong id="r-supply">1,000,000원</strong>
+              <span class="pill" id="r-vatpill">부가세 10%</span>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="k">부가세 (세액)</div>
+              <div class="v" id="r-vat">100,000원</div>
+              <div class="s">공급가액의 10%</div>
+            </div>
+            <div class="stat">
+              <div class="k">합계금액</div>
+              <div class="v" id="r-total">1,100,000원</div>
+              <div class="s">세금계산서 청구 금액</div>
+            </div>
+            <div class="stat">
+              <div class="k">세액 비중</div>
+              <div class="v" id="r-share">9.09%</div>
+              <div class="s">합계금액 대비 부가세</div>
+            </div>
+            <div class="stat">
+              <div class="k">1/11 검산</div>
+              <div class="v" id="r-check">100,000원</div>
+              <div class="s">합계 ÷ 11 (10% 기준)</div>
+            </div>
+          </div>
+
+          <div class="notice info">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6.4v4.4M10 13.6h.01" stroke-linecap="round"/></svg>
+            <span id="r-note">세금계산서에는 공급가액과 세액을 따로 적습니다. 합계만 알고 있다면 위 공급가액·세액을 그대로 기재하면 됩니다.</span>
+          </div>
+
+          <div class="res-actions">
+            <button class="btn-copy" type="button" data-copy="inverse">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 5.5V5a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h.5" stroke-linecap="round"/></svg>
+              계산 결과 텍스트 복사
+            </button>
+            <details class="preview">
+              <summary>복사될 내용 미리보기</summary>
+              <pre id="copy-inverse"></pre>
+            </details>
+          </div>
+        </div>
+
+        <!-- 결과 2 : 비교 -->
+        <div id="res-compare" hidden>
+          <div class="profit-block">
+            <span class="lbl">간이과세자 납부세액 (한 해)</span>
+            <div class="profit-line">
+              <strong id="c-simple">800,000원</strong>
+              <span class="pill" id="c-diff">간이과세가 2,836,363원 유리</span>
+            </div>
+          </div>
+
+          <div class="cmp">
+            <div class="cmp-card" id="cmp-general">
+              <div class="ch">일반과세자 <span class="flag gray" id="flag-general">비교</span></div>
+              <div class="cv" id="c-general">3,636,363원</div>
+              <div class="cs" id="c-general-sub">매출세액 5,454,545원 − 매입세액 1,818,182원</div>
+            </div>
+            <div class="cmp-card pick" id="cmp-simple">
+              <div class="ch">간이과세자 <span class="flag" id="flag-simple">유리</span></div>
+              <div class="cv" id="c-simple2">800,000원</div>
+              <div class="cs" id="c-simple-sub">공급대가 × 15% × 10% − 매입 0.5%</div>
+            </div>
+          </div>
+
+          <div class="bar2">
+            <div class="row"><span class="nm">일반과세</span><span class="track"><span class="fill" id="bar-general" style="width:100%; background:#9fb0c6"></span></span><span class="amt" id="bar-general-amt">3,636,363원</span></div>
+            <div class="row"><span class="nm">간이과세</span><span class="track"><span class="fill" id="bar-simple" style="width:22%; background:linear-gradient(90deg,#0f766e,#22c3a6)"></span></span><span class="amt" id="bar-simple-amt">800,000원</span></div>
+          </div>
+
+          <div class="kv">
+            <div class="r"><span>매출세액 (공급대가 ÷ 11)</span><span id="c-outvat">5,454,545원</span></div>
+            <div class="r"><span>매입세액 (일반과세 공제)</span><span id="c-invat">1,818,182원</span></div>
+            <div class="r"><span>간이과세 매입 공제 (매입액 × 0.5%)</span><span id="c-credit">100,000원</span></div>
+            <div class="r"><span>간이과세 실효세율 (부가가치율 × 10%)</span><span id="c-eff">1.5%</span></div>
+            <div class="r"><span>매출 대비 실제 부담률</span><span id="c-burden">1.33%</span></div>
+          </div>
+
+          <div class="notice" id="c-notice">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6.4v4.4M10 13.6h.01" stroke-linecap="round"/></svg>
+            <span id="c-notice-text">연 매출 4,800만 원 이상 1억 400만 원 미만이면 간이과세 대상입니다. 유형은 매년 7월 1일에 바뀝니다.</span>
+          </div>
+
+          <div class="res-actions">
+            <button class="btn-copy" type="button" data-copy="compare">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 5.5V5a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h.5" stroke-linecap="round"/></svg>
+              비교 결과 텍스트 복사
+            </button>
+            <details class="preview">
+              <summary>복사될 내용 미리보기</summary>
+              <pre id="copy-compare"></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 광고 슬롯 B : 계산기 아래 -->
+  <aside class="ad" aria-label="광고">
+    <div class="ad-box">
+      <span class="ad-tag">AD</span>
+      <p>광고 영역 · 본문 중간 반응형</p>
+      <small>PC 336×280 / 모바일 300×250 · 콘텐츠 사이 인피드</small>
+    </div>
+  </aside>
+
+  <!-- ================= 업종별 부가가치율 ================= -->
+  <section class="wrap section" id="rates">
+    <div class="sec-head">
+      <h2>업종별 부가가치율과 세율 기준</h2>
+      <p>부가가치세법 시행령 제111조 제2항 · 2021년 7월 1일 이후 적용</p>
+    </div>
+    <div class="guide">
+      <div>
+        <div class="tblwrap">
+          <table class="tbl">
+            <thead>
+              <tr><th>업종</th><th>부가가치율</th><th>간이 실효세율</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>소매업 · 재생용 재료수집 및 판매업 · 음식점업</td><td>15%</td><td>1.5%</td></tr>
+              <tr><td>제조업 · 농업·임업 및 어업 · 소화물 전문 운송업</td><td>20%</td><td>2.0%</td></tr>
+              <tr><td>숙박업</td><td>25%</td><td>2.5%</td></tr>
+              <tr><td>건설업 · 운수 및 창고업 · 정보통신업</td><td>30%</td><td>3.0%</td></tr>
+              <tr><td>금융·보험 관련, 전문·과학·기술, 사업시설관리·사업지원 및 임대, 부동산 관련 서비스업 · 부동산임대업</td><td>40%</td><td>4.0%</td></tr>
+              <tr><td>그 밖의 서비스업</td><td>30%</td><td>3.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src-note">실효세율은 <b>부가가치율 × 10%</b>로, 매입 공제를 빼기 전의 비율입니다. 여기서 세금계산서 등으로 받은 매입액의 <b>0.5%</b>를 공제하면 실제 납부액은 조금 더 줄어듭니다. 업종 판정은 사업자등록의 업종코드로 정해지므로, 애매하면 홈택스의 사업자등록증명과 국세청 업종코드 조회로 확인하세요.</p>
+      </div>
+      <div class="formulas">
+        <div class="formula">
+          <b>1. 부가세 역산 (포함 금액 기준)</b>
+          <code>공급가액 = 합계금액 ÷ (1 + 세율)</code>
+          <code>부가세 = 합계금액 − 공급가액</code>
+        </div>
+        <div class="formula">
+          <b>2. 공급가액 → 합계금액</b>
+          <code>부가세 = 공급가액 × 세율 (원 단위 반올림)</code>
+          <code>합계금액 = 공급가액 + 부가세</code>
+        </div>
+        <div class="formula">
+          <b>3. 일반과세자 납부세액</b>
+          <code>매출세액 − 매입세액</code>
+          <code style="color:#66748a;font-weight:500;font-size:12px">매출세액 = 공급대가 × 10/110 · 매입세액 = 매입 공급대가 × 10/110</code>
+        </div>
+        <div class="formula">
+          <b>4. 간이과세자 납부세액</b>
+          <code>공급대가 × 부가가치율 × 10% − 매입액 × 0.5%</code>
+          <code style="color:#66748a;font-weight:500;font-size:12px">매입 공제는 세금계산서·신용카드매출전표 등 증빙을 합계표로 제출한 경우</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 기준 안내 ================= -->
+  <section class="wrap section" id="criteria">
+    <div class="sec-head">
+      <h2>간이과세 · 납부의무 면제 기준</h2>
+      <p>2026년 기준, 금액은 모두 공급대가(부가세 포함)</p>
+    </div>
+    <div class="guide">
+      <div class="tblwrap">
+        <table class="tbl leftlast">
+          <thead><tr><th>구분</th><th>기준</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>간이과세 대상</td><td>1억 400만 원 미만</td><td>직전 연도 공급대가 기준 개인사업자</td></tr>
+            <tr><td>부동산임대·과세유흥장소</td><td>4,800만 원 미만</td><td>이 업종은 기준이 더 낮음</td></tr>
+            <tr><td>납부의무 면제</td><td>4,800만 원 미만</td><td>간이과세자만 해당, 신고는 해야 함</td></tr>
+            <tr><td>세금계산서 발급 의무</td><td>4,800만 원 이상</td><td>간이과세자도 발급해야 함</td></tr>
+            <tr><td>일반과세 전환</td><td>1억 400만 원 이상</td><td>기준을 넘긴 다음 해 7월 1일부터</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="formulas">
+        <div class="formula">
+          <b>유형은 언제 바뀌나요</b>
+          <code>매출이 기준을 넘었다고 바로 바뀌지 않습니다. 다음 해 7월 1일부터 일반과세자로 전환되고, 그다음 해 6월 30일까지 유지됩니다.</code>
+        </div>
+        <div class="formula">
+          <b>신고 횟수</b>
+          <code>일반과세자 1년 2회(1월·7월) · 간이과세자 1년 1회(다음 해 1월)</code>
+        </div>
+        <div class="formula">
+          <b>이 계산기가 반영하지 않는 것</b>
+          <code>신용카드 매출 세액공제, 의제매입세액, 감면·가산세, 업종 배제 기준(전문직·도매업 등)은 넣지 않았습니다. 신고 전에는 홈택스 계산이나 세무 전문가 확인을 권합니다.</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Pro ================= -->
+  <section class="wrap section" id="pro">
+    <div class="pro">
+      <div>
+        <span class="tag">PRO</span>
+        <h2>한 해 거래를<br>한 번에 정산하고 싶다면</h2>
+        <p class="body">지금 계산기는 한 해 합계 기준입니다. Pro는 매출·매입 내역을 엑셀에 붙여 넣으면 <b style="color:#e9f0f8">건별 공급가액·세액을 일괄 계산</b>하고, 신고용 요약표와 간이·일반 비교 시나리오를 만들어 줍니다. 부가세 신고 때 세무사에게 넘길 표로도 쓸 수 있어요.</p>
+        <div class="price"><strong>9,900원</strong><span>1회 결제 · 평생 사용 · 1년 업데이트</span></div>
+        <div class="pro-cta">
+          <button class="btn-pro" type="button" data-pro="buy">Pro 구매하기</button>
+          <button class="btn-ghost" type="button" data-pro="notify">출시 알림 받기</button>
+        </div>
+        <p class="pro-note">샘플 프로토타입 화면입니다. 결제 링크 연결 전이라 버튼은 안내 메시지만 표시합니다.</p>
+      </div>
+      <table class="pro-table" aria-label="무료와 Pro 기능 비교">
+        <thead>
+          <tr><th>기능</th><th class="c">무료</th><th class="c">Pro</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>부가세 역산</td><td class="c yes">무제한</td><td class="c yes">무제한</td></tr>
+          <tr><td>건별 일괄 계산</td><td class="c no">—</td><td class="c yes">500건</td></tr>
+          <tr><td>신고용 요약표</td><td class="c no">—</td><td class="c yes">엑셀 출력</td></tr>
+          <tr><td>간이·일반 시나리오 비교</td><td class="c">1개</td><td class="c yes">5개</td></tr>
+          <tr><td>업종별 부가가치율 프리셋</td><td class="c yes">지원</td><td class="c yes">지원</td></tr>
+          <tr><td>세금계산서 문구 자동 생성</td><td class="c no">—</td><td class="c yes">지원</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="wrap section" id="faq">
+    <div class="sec-head">
+      <h2>자주 묻는 질문</h2>
+      <p>부가세 계산에서 가장 많이 헷갈리는 지점만 모았습니다</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>부가세 포함 금액에서 공급가액은 어떻게 계산하나요?</summary>
+        <div class="a">합계금액을 <b>1.1로 나눈 값</b>이 공급가액입니다. 세율이 10%일 때 부가세는 합계금액의 <b>1/11</b>이고, 공급가액은 합계에서 그 세액을 뺀 값입니다. 1,100,000원이면 공급가액 1,000,000원, 부가세 100,000원입니다.</div>
+      </details>
+      <details>
+        <summary>간이과세자 부가세는 어떻게 계산하나요?</summary>
+        <div class="a">납부세액은 <b>공급대가 × 업종별 부가가치율 × 10%</b>입니다. 여기서 세금계산서 등으로 받은 매입액의 <b>0.5%</b>를 공제합니다. 부가가치율 15%인 소매·음식점업은 실효세율이 1.5%이고, 40%인 부동산임대업은 4.0%입니다.</div>
+      </details>
+      <details>
+        <summary>간이과세자와 일반과세자 중 무엇이 유리한가요?</summary>
+        <div class="a">매입세액 공제를 얼마나 받느냐가 갈립니다. 매입이 적고 소비자 상대 매출이 많은 소매·음식점업은 간이과세가 유리한 경우가 많고, 매입이 크거나 세금계산서 발급이 필요한 거래처가 많으면 일반과세가 유리합니다. 위 비교 탭에 매출액과 매입액을 넣으면 두 납부세액과 차액이 바로 나옵니다.</div>
+      </details>
+      <details>
+        <summary>연 매출 4,800만 원 미만이면 부가세를 안 내도 되나요?</summary>
+        <div class="a"><b>간이과세자</b> 중 연 매출(공급대가) 4,800만 원 미만은 납부의무가 면제됩니다. 다만 신고는 해야 하고, 세금계산서 발급 의무도 없습니다. 일반과세자는 매출이 적어도 납부 대상이므로 이 면제가 적용되지 않습니다.</div>
+      </details>
+      <details>
+        <summary>간이과세 기준 금액은 얼마인가요?</summary>
+        <div class="a">직전 연도 공급대가 <b>1억 400만 원 미만</b>인 개인사업자가 간이과세자입니다. 부동산임대업과 과세유흥장소는 4,800만 원 미만이 기준입니다. 전문직·도매업 등은 금액과 무관하게 간이과세가 배제되니 업종을 먼저 확인하세요.</div>
+      </details>
+      <details>
+        <summary>업종별 부가가치율은 어떻게 정해지나요?</summary>
+        <div class="a">부가가치세법 시행령 제111조 제2항에 정해져 있습니다. 소매·음식점 15%, 제조·농림어업 20%, 숙박 25%, 건설·운수창고·정보통신 30%, 금융·전문과학기술·부동산 등 40%, 그 밖의 서비스 30%입니다. 실제 적용은 사업자등록의 업종코드로 정해집니다.</div>
+      </details>
+      <details>
+        <summary>부가세 신고는 1년에 몇 번 하나요?</summary>
+        <div class="a">일반과세자는 <b>1년 2회</b>(1월·7월), 간이과세자는 <b>1년 1회</b>(다음 해 1월) 신고합니다. 이 계산기의 납부세액은 한 해 기준이므로 신고 횟수와 상관없이 그대로 비교하면 됩니다.</div>
+      </details>
+      <details>
+        <summary>계산 결과를 세금계산서에 그대로 써도 되나요?</summary>
+        <div class="a">공급가액과 세액은 원 단위에서 반올림해 계산합니다. 실제 세금계산서는 공급가액과 세액을 따로 기재하고, 합계가 청구금액과 맞아야 합니다. 1원 차이가 나면 세액을 조정해 합계를 맞추는 방식이 일반적입니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= 함께 쓰는 도구 ================= -->
+  <section class="wrap section" id="tools">
+    <div class="sec-head">
+      <h2>함께 쓰는 도구·콘텐츠</h2>
+      <p>돈랩에서 함께 운영하는 계산기와 콘텐츠</p>
+    </div>
+    <div class="toolgrid">
+      <a class="toolcard" href="https://donlab.kr/tools/">
+        <span class="tag">1호 · 계산기</span>
+        <h3>스마트스토어·쿠팡 마진 계산기</h3>
+        <p>판매가·원가·수수료·광고비로 순이익, 순마진율, 손익분기 ROAS, 권장 판매가를 계산합니다.</p>
+        <span class="go">donlab.kr/tools</span>
+      </a>
+      <a class="toolcard" href="https://rbghd81.github.io/marginlab/">
+        <span class="tag">백업 주소</span>
+        <h3>마진 계산기 (GitHub Pages)</h3>
+        <p>같은 마진 계산기의 예비 주소입니다. 도메인 접속이 안 될 때 사용하세요.</p>
+        <span class="go">rbghd81.github.io/marginlab</span>
+      </a>
+      <a class="toolcard" href="https://blog.donlab.kr">
+        <span class="tag">블로그</span>
+        <h3>AI·SaaS 툴 비교 노트</h3>
+        <p>요금과 기능을 실제 숫자로 비교한 AI·SaaS 툴 리뷰를 평일마다 올립니다.</p>
+        <span class="go">blog.donlab.kr</span>
+      </a>
+      <a class="toolcard" href="https://donlab.kr/3/">
+        <span class="tag">뉴스레터</span>
+        <h3>돈 되는 3분</h3>
+        <p>공모주·청약·정부지원금을 평일 아침 6시에 3분 분량으로 정리해 보냅니다.</p>
+        <span class="go">donlab.kr/3</span>
+      </a>
+      <a class="toolcard" href="https://rbghd81.gumroad.com/l/kgeaz">
+        <span class="tag">엑셀 상품</span>
+        <h3>크리에이터 매출·정산 통합 대시보드</h3>
+        <p>플랫폼별 매출·수수료·정산을 한 시트에서 정리하는 실무 자동화 템플릿입니다.</p>
+        <span class="go">Gumroad에서 보기</span>
+      </a>
+      <div class="toolcard soon">
+        <span class="tag">다음 도구</span>
+        <h3>프리랜서 3.3% 실수령 계산기 <span class="badge-soft">준비 중</span></h3>
+        <p>원천징수 3.3%를 뺀 실수령액과 사업소득 신고 기준을 계산할 예정입니다.</p>
+        <span class="go">곧 공개</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 광고 슬롯 C : 하단 -->
+  <aside class="ad" aria-label="광고">
+    <div class="ad-box" style="min-height:112px">
+      <span class="ad-tag">AD</span>
+      <p>광고 영역 · 하단 반응형</p>
+      <small>PC 970×90 / 모바일 320×100</small>
+    </div>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap frow2">
+    <div>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">M</span>마진랩</a>
+      <p class="fnote" style="margin-top:10px">마진랩은 온라인 셀러와 소규모 사업자를 위한 무료 계산 도구를 만듭니다. 이 계산기는 참고용이며, 실제 부가세 신고·납부는 홈택스 신고서와 세무 전문가의 안내를 기준으로 하세요. 세율과 기준 금액은 법령 개정에 따라 달라질 수 있습니다.</p>
+      <p class="fnote" style="margin-top:8px; color:#a3adba">© 2026 마진랩 · 부가세 계산기</p>
+    </div>
+    <div class="flinks">
+      <a href="#calc">계산기</a>
+      <a href="#rates">부가가치율</a>
+      <a href="#criteria">기준</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://donlab.kr/">돈랩 홈</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (sel) { return document.querySelector(sel); };
+  var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+
+  var DEFAULTS = {
+    tab: "inverse",
+    mode: "inclusive",
+    rate: 10,
+    amount: 1100000,
+    revenue: 60000000,
+    buy: 20000000,
+    industry: "15"
+  };
+  var state = {};
+  Object.keys(DEFAULTS).forEach(function (k) { state[k] = DEFAULTS[k]; });
+
+  var el = {
+    supply: $("#r-supply"), vat: $("#r-vat"), total: $("#r-total"), share: $("#r-share"),
+    check: $("#r-check"), vatpill: $("#r-vatpill"), note: $("#r-note"),
+    amount: $("#amount"), rate: $("#rate"), amtLabel: $("#amt-label"), amtHelp: $("#amt-help"),
+    revenue: $("#revenue"), buy: $("#buy"), industry: $("#industry"),
+    cSimple: $("#c-simple"), cSimple2: $("#c-simple2"), cSimpleSub: $("#c-simple-sub"),
+    cGeneral: $("#c-general"), cGeneralSub: $("#c-general-sub"), cDiff: $("#c-diff"),
+    flagGeneral: $("#flag-general"), flagSimple: $("#flag-simple"),
+    cmpGeneral: $("#cmp-general"), cmpSimple: $("#cmp-simple"),
+    barGeneral: $("#bar-general"), barSimple: $("#bar-simple"),
+    barGeneralAmt: $("#bar-general-amt"), barSimpleAmt: $("#bar-simple-amt"),
+    outVat: $("#c-outvat"), inVat: $("#c-invat"), credit: $("#c-credit"),
+    eff: $("#c-eff"), burden: $("#c-burden"), notice: $("#c-notice"), noticeText: $("#c-notice-text"),
+    copyInverse: $("#copy-inverse"), copyCompare: $("#copy-compare"), toast: $("#toast"),
+    resCard: $("#results-card")
+  };
+
+  function fmt(n) { return Math.round(n).toLocaleString("ko-KR"); }
+  function won(n) { return fmt(n) + "원"; }
+  function digits(v) { return String(v == null ? "" : v).replace(/[^\d]/g, ""); }
+  function toNum(v) { var d = digits(v); return d ? parseInt(d, 10) : 0; }
+  function toFloat(v) { var s = String(v == null ? "" : v).replace(/[^\d.]/g, ""); var f = parseFloat(s); return isFinite(f) ? f : 0; }
+  function pct(n, d) { return d > 0 ? (Math.round(n * 100 / d * 100) / 100) : 0; }
+  function pct1(n) { var r = Math.round(n * 100) / 100; return (Math.abs(r - Math.round(r)) < 0.005 ? String(Math.round(r)) : String(r)); }
+
+  /* ---------------- 역산 계산 ---------------- */
+  function calcInverse() {
+    var rate = Math.max(0, Math.min(100, toFloat(el.rate.value)));
+    var amount = toNum(el.amount.value);
+    var supply, vat, total;
+    if (state.mode === "inclusive") {
+      total = amount;
+      supply = Math.round(total / (1 + rate / 100));
+      vat = total - supply;
+    } else {
+      supply = amount;
+      vat = Math.round(supply * rate / 100);
+      total = supply + vat;
+    }
+    return { rate: rate, supply: supply, vat: vat, total: total };
+  }
+
+  function renderInverse() {
+    var r = calcInverse();
+    el.supply.textContent = won(r.supply);
+    el.vat.textContent = won(r.vat);
+    el.total.textContent = won(r.total);
+    el.share.textContent = (r.total > 0 ? (Math.round(r.vat * 10000 / r.total) / 100).toFixed(2) : "0.00") + "%";
+    el.check.textContent = won(r.total / 11);
+    el.vatpill.textContent = "부가세 " + pct1(r.rate) + "%";
+
+    if (state.mode === "inclusive") {
+      el.amtLabel.textContent = "부가세 포함 금액";
+      el.amtHelp.textContent = "결제받은 금액(부가세 포함)을 넣으세요";
+      el.note.textContent = "세금계산서에는 공급가액과 세액을 따로 적습니다. 합계만 알고 있다면 위 공급가액·세액을 그대로 기재하면 됩니다.";
+    } else {
+      el.amtLabel.textContent = "공급가액";
+      el.amtHelp.textContent = "부가세를 붙이기 전 금액을 넣으세요";
+      el.note.textContent = "공급가액에 부가세를 더한 금액이 청구 합계입니다. 거래처에 보낼 견적·청구서에는 이 합계를 쓰세요.";
+    }
+
+    el.copyInverse.textContent =
+      "[부가세 " + (state.mode === "inclusive" ? "역산" : "합산") + "]\n" +
+      "합계금액: " + won(r.total) + "\n" +
+      "공급가액: " + won(r.supply) + "\n" +
+      "부가세(" + pct1(r.rate) + "%): " + won(r.vat) + "\n" +
+      "세액 비중: " + (r.total > 0 ? (Math.round(r.vat * 10000 / r.total) / 100).toFixed(2) : "0.00") + "%\n" +
+      "출처: 마진랩 부가세 계산기";
+  }
+
+  /* ---------------- 비교 계산 ---------------- */
+  function calcCompare() {
+    var R = toNum(el.revenue.value);
+    var M = toNum(el.buy.value);
+    var v = parseFloat(state.industry) || 0;
+    var outVat = Math.round(R * 10 / 110);
+    var inVat = Math.round(M * 10 / 110);
+    var general = outVat - inVat;
+    var simpleBase = Math.round(R * v / 100 * 0.10);
+    var credit = Math.round(M * 0.005);
+    var simpleRaw = simpleBase - credit;
+    var simple = Math.max(0, simpleRaw);
+    return {
+      R: R, M: M, v: v, outVat: outVat, inVat: inVat, general: general,
+      simpleBase: simpleBase, credit: credit, simple: simple,
+      eff: v * 10 / 100, diff: general - simple
+    };
+  }
+
+  function renderCompare() {
+    var c = calcCompare();
+    var simpleLabel = won(c.simple);
+
+    el.cSimple.textContent = simpleLabel;
+    el.cSimple2.textContent = simpleLabel;
+    el.cGeneral.textContent = (c.general < 0 ? "−" + won(Math.abs(c.general)) : won(c.general));
+    el.cGeneralSub.textContent = "매출세액 " + won(c.outVat) + " − 매입세액 " + won(c.inVat);
+    el.cSimpleSub.textContent = "공급대가 × " + pct1(c.v) + "% × 10% − 매입 0.5%";
+
+    var betterSimple = c.diff >= 0;
+    el.cDiff.textContent = betterSimple ? "간이과세가 " + won(c.diff) + " 유리" : "일반과세가 " + won(-c.diff) + " 유리";
+    el.cDiff.className = "pill" + (betterSimple ? "" : " mid");
+    el.cmpSimple.classList.toggle("pick", betterSimple);
+    el.cmpGeneral.classList.toggle("pick", !betterSimple);
+    el.flagSimple.textContent = betterSimple ? "유리" : "비교";
+    el.flagSimple.className = "flag" + (betterSimple ? "" : " gray");
+    el.flagGeneral.textContent = betterSimple ? "비교" : "유리";
+    el.flagGeneral.className = "flag" + (betterSimple ? " gray" : "");
+
+    var max = Math.max(Math.abs(c.general), c.simple, 1);
+    el.barGeneral.style.width = Math.max(3, Math.round(Math.abs(c.general) * 100 / max)) + "%";
+    el.barSimple.style.width = Math.max(3, Math.round(c.simple * 100 / max)) + "%";
+    el.barGeneralAmt.textContent = (c.general < 0 ? "−" : "") + won(Math.abs(c.general));
+    el.barSimpleAmt.textContent = won(c.simple);
+
+    el.outVat.textContent = won(c.outVat);
+    el.inVat.textContent = won(c.inVat);
+    el.credit.textContent = won(c.credit);
+    el.eff.textContent = pct1(c.eff) + "%";
+    el.burden.textContent = (c.R > 0 ? (Math.round(c.simple * 10000 / c.R) / 100).toFixed(2) : "0.00") + "%";
+
+    var cls = "notice", msg;
+    if (c.R >= 104000000) {
+      cls = "notice warn";
+      msg = "연 매출 " + won(c.R) + "은 간이과세 기준(1억 400만 원)을 넘었습니다. 일반과세자로 전환되며, 전환 시점은 기준을 넘긴 다음 해 7월 1일입니다.";
+    } else if (c.R < 48000000) {
+      cls = "notice amber";
+      msg = "연 매출 " + won(c.R) + "은 4,800만 원 미만이라, 간이과세자라면 납부의무가 면제됩니다. 다만 신고는 해야 하고, 이 경우 실제 납부액은 0원입니다.";
+    } else {
+      cls = "notice good";
+      msg = "연 매출 " + won(c.R) + "은 4,800만 원 이상 1억 400만 원 미만으로 간이과세 대상 구간입니다. 세금계산서 발급 의무가 있고, 유형은 매년 7월 1일에 바뀝니다.";
+    }
+    if (c.general < 0 && c.R < 104000000) {
+      msg += " 일반과세라면 매입세액이 매출세액보다 커서 " + won(Math.abs(c.general)) + "을 환급받는 계산이 됩니다.";
+    }
+    el.notice.className = cls;
+    el.noticeText.textContent = msg;
+
+    el.copyCompare.textContent =
+      "[간이·일반 부가세 비교]\n" +
+      "연 매출(공급대가): " + won(c.R) + " · 매입액: " + won(c.M) + "\n" +
+      "업종 부가가치율: " + pct1(c.v) + "%\n" +
+      "일반과세 납부세액: " + won(c.general) + " (매출세액 " + won(c.outVat) + " − 매입세액 " + won(c.inVat) + ")\n" +
+      "간이과세 납부세액: " + won(c.simple) + " (실효세율 " + pct1(c.eff) + "%, 매입 공제 " + won(c.credit) + ")\n" +
+      "차액: " + (betterSimple ? "간이과세가 " + won(c.diff) + " 유리" : "일반과세가 " + won(-c.diff) + " 유리") + "\n" +
+      "출처: 마진랩 부가세 계산기";
+  }
+
+  /* ---------------- 화면 전환 ---------------- */
+  function setTab(t) {
+    state.tab = t;
+    $$(".tab").forEach(function (b) {
+      var on = b.getAttribute("data-tab") === t;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    });
+    $("#panel-inverse").hidden = t !== "inverse";
+    $("#panel-compare").hidden = t !== "compare";
+    $("#res-inverse").hidden = t !== "inverse";
+    $("#res-compare").hidden = t !== "compare";
+    render();
+  }
+
+  function render() {
+    if (state.tab === "inverse") renderInverse(); else renderCompare();
+  }
+
+  /* ---------------- 금액 입력 포맷 ---------------- */
+  function bindMoney(input) {
+    input.addEventListener("input", function () {
+      var n = toNum(input.value);
+      var caretEnd = input.selectionStart === input.value.length;
+      input.value = fmt(n);
+      if (caretEnd) { try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) {} }
+      render();
+    });
+    input.addEventListener("focus", function () { input.select(); });
+  }
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.toast.classList.remove("show"); }, 2200);
+  }
+
+  function copy(text, okMsg) {
+    var done = function () { toast(okMsg); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { toast("복사가 차단되었습니다. 미리보기에서 직접 선택해 주세요."); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  $$(".tab").forEach(function (b) {
+    b.addEventListener("click", function () { setTab(b.getAttribute("data-tab")); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var next = b.getAttribute("data-tab") === "inverse" ? "compare" : "inverse";
+      setTab(next);
+      var target = document.getElementById("tab-" + next);
+      if (target) target.focus();
+    });
+  });
+
+  $$("[data-mode]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.mode = b.getAttribute("data-mode");
+      $$("[data-mode]").forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle("is-active", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      render();
+    });
+  });
+
+  $$("#amt-chips .chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = parseInt(b.getAttribute("data-amt"), 10);
+      el.amount.value = fmt(state.mode === "inclusive" ? v : Math.round(v / 1.1));
+      render();
+    });
+  });
+
+  $$("#rev-chips .chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      el.revenue.value = fmt(parseInt(b.getAttribute("data-rev"), 10));
+      render();
+    });
+  });
+
+  el.rate.addEventListener("input", render);
+  el.industry.addEventListener("change", function () {
+    state.industry = el.industry.value.replace("b", "");
+    render();
+  });
+
+  bindMoney(el.amount);
+  bindMoney(el.revenue);
+  bindMoney(el.buy);
+
+  $$("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (b.getAttribute("data-copy") === "inverse") {
+        copy(el.copyInverse.textContent, "부가세 계산 결과를 복사했어요");
+      } else {
+        copy(el.copyCompare.textContent, "간이·일반 비교 결과를 복사했어요");
+      }
+    });
+  });
+
+  $$("[data-reset]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var which = b.getAttribute("data-reset");
+      if (which === "inverse") {
+        state.mode = DEFAULTS.mode; state.rate = DEFAULTS.rate;
+        el.amount.value = fmt(DEFAULTS.amount); el.rate.value = String(DEFAULTS.rate);
+        $$("[data-mode]").forEach(function (x) {
+          var on = x.getAttribute("data-mode") === DEFAULTS.mode;
+          x.classList.toggle("is-active", on);
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      } else {
+        el.revenue.value = fmt(DEFAULTS.revenue);
+        el.buy.value = fmt(DEFAULTS.buy);
+        el.industry.value = DEFAULTS.industry;
+        state.industry = DEFAULTS.industry;
+      }
+      render();
+      toast("초기값으로 되돌렸어요");
+    });
+  });
+
+  $$("[data-pro]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      toast(b.getAttribute("data-pro") === "buy" ? "Pro는 준비 중이에요. 출시 알림을 신청하면 먼저 알려 드릴게요." : "출시 알림 기능은 준비 중이에요.");
+    });
+  });
+
+  $$("[data-goto]").forEach(function (a) {
+    a.addEventListener("click", function () { setTab(a.getAttribute("data-goto")); });
+  });
+
+  setTab(state.tab);
+})();
+</script>
+</body>
+</html>
